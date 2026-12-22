@@ -6,8 +6,9 @@ Codex, Claude Code or Cursor's agent, with any model they offer. The two argue e
 finding in one review file until they agree or reach a round cap. The reviewer never
 changes code; the author's fixes stay unstaged against a staged baseline.
 
-In a document, such as a business case or a plan, the reviewer checks each claim against
-its sources.
+It works on documents too, such as a business case or a plan. Put the document and its
+sources in scope, and the reviewer challenges the claims against them. The detailed
+instructions still use code-review terms.
 
 ## Why
 
