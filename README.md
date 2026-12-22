@@ -6,6 +6,9 @@ Claude Code or Cursor's agent, with any model they offer. The two argue each fin
 one review file until they agree or reach a round cap. The reviewer never changes code;
 the author's fixes stay unstaged against a staged baseline.
 
+It also works on documents, such as a business case or a plan: the reviewer checks each
+claim against its sources.
+
 ## Why
 
 A model reviewing its own code tends to accept its own reasoning, and models from one
