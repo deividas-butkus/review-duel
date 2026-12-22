@@ -1,13 +1,13 @@
 # review-duel
 
-An [Agent Skill](https://agentskills.io/specification) for a cross-model code review.
-The session that wrote the code starts a second agent in its own terminal: Codex,
-Claude Code or Cursor's agent, with any model they offer. The two argue each finding in
-one review file until they agree or reach a round cap. The reviewer never changes code;
-the author's fixes stay unstaged against a staged baseline.
+An [Agent Skill](https://agentskills.io/specification) for a cross-model review of code
+and documents. The session that did the work starts a second agent in its own terminal:
+Codex, Claude Code or Cursor's agent, with any model they offer. The two argue each
+finding in one review file until they agree or reach a round cap. The reviewer never
+changes code; the author's fixes stay unstaged against a staged baseline.
 
-It also works on documents, such as a business case or a plan: the reviewer checks each
-claim against its sources.
+In a document, such as a business case or a plan, the reviewer checks each claim against
+its sources.
 
 ## Why
 

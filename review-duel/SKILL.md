@@ -1,6 +1,6 @@
 ---
 name: review-duel
-description: Runs a review duel, a cross-model code review in which a second AI agent, started in its own terminal, challenges the code under review, and the two argue each finding in one shared Markdown file until they agree or reach a round cap. The reviewer is an agent CLI (currently Codex, Claude Code or Cursor's agent) running any model it offers. Covers both roles, author and reviewer. Use when the user asks for a review duel, a second-model or cross-vendor code review, or for another agent or model (for example Codex, GPT, Gemini or Claude) to check code, and when a prompt says "review-duel reviewer" with a review file path.
+description: Runs a review duel, a cross-model review of code or documents (such as a business case, an analysis or a plan) in which a second AI agent, started in its own terminal, challenges the work under review, and the two argue each finding in one shared Markdown file until they agree or reach a round cap. The reviewer is an agent CLI (currently Codex, Claude Code or Cursor's agent) running any model it offers. Covers both roles, author and reviewer. Use when the user asks for a review duel, a second-model or cross-vendor review, or for another agent or model (for example Codex, GPT, Gemini or Claude) to check code or a document, and when a prompt says "review-duel reviewer" with a review file path.
 ---
 
 # Review duel
