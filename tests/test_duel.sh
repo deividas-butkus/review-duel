@@ -19,6 +19,8 @@ check() { # check NAME EXPECTED_EXIT ACTUAL_EXIT [OUTPUT PATTERN]
   fi
 }
 
+mode() { local m; m=$(stat -f %Lp "$1" 2>/dev/null) || m=$(stat -c %a "$1"); echo "$m"; }
+
 fresh() { sed "1s/interval=5/interval=1/; 1s/timeout=1800/timeout=${1:-1800}/" "$template" >"$f"; }
 
 fresh
@@ -79,6 +81,21 @@ fresh 2
 touch -t 202001010000 "$f"
 out=$("$duel" wait "$f" reviewer 2>&1); check "timeout when the file is idle" 20 $? "$out" "TIMED OUT"
 
+# GNU stat, as on Linux: the BSD form fails but still prints to stdout.
+mkdir "$dir/gnu"
+cat >"$dir/gnu/stat" <<'EOF'
+#!/usr/bin/env bash
+if [[ $1 == -f ]]; then echo "  File: review.md"; exit 1; fi
+echo "$STUB_MTIME"
+EOF
+chmod +x "$dir/gnu/stat"
+fresh 60
+"$duel" pass "$f" reviewer >/dev/null
+out=$(STUB_MTIME=$(date +%s) PATH="$dir/gnu:$PATH" "$duel" wait "$f" author --chunk 1 2>&1)
+check "GNU stat: chunk elapses" 10 $? "$out" "STILL WAITING"
+out=$(STUB_MTIME=0 PATH="$dir/gnu:$PATH" "$duel" wait "$f" author 2>&1)
+check "GNU stat: timeout when the file is idle" 20 $? "$out" "TIMED OUT"
+
 printf 'no turn line\n' >"$f"
 out=$("$duel" wait "$f" author 2>&1); check "file without a turn line" 2 $? "$out" "not a review-duel turn line"
 out=$("$duel" wait "$dir/missing.md" author 2>&1); check "missing file" 2 $? "$out" "no review file"
@@ -87,7 +104,7 @@ out=$("$duel" pass "$f" somebody 2>&1); check "unknown role" 2 $? "$out" "pass t
 out=$("$duel" pass "$f" author --state done 2>&1); check "unknown state" 2 $? "$out" "unknown state"
 
 chmod 640 "$f"; "$duel" pass "$f" reviewer >/dev/null
-check "pass keeps file permissions" 640 "$(stat -f %Lp "$f" 2>/dev/null || stat -c %a "$f")" ""
+check "pass keeps file permissions" 640 "$(mode "$f")" ""
 [[ -z $(ls "$dir" | grep duel-tmp) ]]; check "no temporary file left" 0 $? ""
 
 # The status line below the title: pass and note keep it current.

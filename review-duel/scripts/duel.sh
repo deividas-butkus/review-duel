@@ -53,7 +53,13 @@ read_line() {
 # field LINE KEY: the value of KEY=value in the turn line
 field() { printf '%s\n' "$1" | tr ' ' '\n' | sed -n "s/^$2=//p" | head -n 1; }
 
-mtime() { stat -f %m "$1" 2>/dev/null || stat -c %Y "$1"; }
+# BSD stat first, then GNU. GNU stat reads -f as "file system" and prints to stdout even
+# when it fails, so the first try's output counts only if it succeeded.
+mtime() {
+  local t
+  t=$(stat -f %m "$1" 2>/dev/null) || t=$(stat -c %Y "$1") || return
+  printf '%s\n' "$t"
+}
 
 is_uint() { [[ $1 =~ ^[0-9]+$ ]]; }
 
